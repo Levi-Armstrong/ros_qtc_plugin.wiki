@@ -1,5 +1,20 @@
 # Debian Release Process
-## Install git-buildpackag
+## Generage GPG Key (Skip if already done)
+
+1. Generate key: `gpg --gen-key`  
+**Output**:
+   ```
+   pub   2066R/D8FC66D2 2017-01-15
+         Key fingerprint = 27E0 7815 B47C 0397 90D5  8589 27D9 A27B F3F9 6058
+   uid   Levi Armstrong <levi.armstrong@gmail.com>
+   sub   2066R/D8FC66D2 2017-01-15
+   ```
+
+2. Publish key: `gpg --send-keys --keyserver keyserver.ubuntu.com D8FC66D2`
+3. Add the key to your launchpad.net account.
+
+
+## Install git-buildpackag (Skip if already done)
 
 `sudo apt-get install git-buildpackage`
 
@@ -7,7 +22,7 @@
 
 `git-dch --since=committish`
 
-Note: Commit used the from the last tag. Also,clean up the change log after generation.
+Note: Commit used is from the last tag. Also,clean up the change log after generation.
 
 ## Commit changes made to change log
 ```
