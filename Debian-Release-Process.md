@@ -33,3 +33,11 @@ git commit -m "Update change log"
 ## Perform a build test
 
 `git-buildpackage`
+
+## Create a source package to upload to launchpad.net
+
+`git-buildpackage -S`
+
+## Push source package to launchpad.net
+
+`dput ppa:levi-armstrong/ppa <source.changes>`
