@@ -18,6 +18,15 @@
 
 `sudo apt-get install git-buildpackage`
 
+## Importing existing debian (optional)
+
+1. Download the three files from launchpad.net with the extensions: orig.tar.xz, debian.tar.xz, and .dsc
+2. Execute the command below.
+
+   `gbp import-dsc --pristine-tar <Change Name>.dsc`
+
+3. Then make necessary changes and commit them, then proceed to the next step.
+
 ## Update change log
 
 `git-dch --since=committish`
