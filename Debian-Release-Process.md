@@ -30,21 +30,21 @@ OTHERMIRROR="deb http://ppa.launchpad.net/levi-armstrong/qt-libraries-trusty/ubu
 
 3. Create the base chroot.
 
-`DIST=trusty git-pbuilder create --override-config`
+`DIST=trusty ARCH=amd64 git-pbuilder create --override-config`
 
 4. Add ppa key
 ```
-DIST=trusty git-pbuilder login --save-after-login
+DIST=trusty ARCH=amd64 git-pbuilder login --save-after-login
 apt-key adv --keyserver pgp.mit.edu --recv-keys 8A981288
 exit
 ```
 5. Update pbuilder environment
 
-`DIST=trusty git-pbuilder update --override-config`
+`DIST=trusty ARCH=amd64 git-pbuilder update --override-config`
 
 6. Build Package
 ```
-git-buildpackage --git-pbuilder --git-dist=trusty
+git-buildpackage --git-pbuilder --git-dist=trusty --git-arch=amd64
 ```
 
 ## Importing existing debian (optional)
