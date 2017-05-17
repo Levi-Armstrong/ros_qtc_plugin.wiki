@@ -42,6 +42,12 @@ exit
 
 `DIST=trusty git-pbuilder update --override-config`
 
+6. Copy base chroot into new directory
+```
+sudo mkdir /var/cache/pbuilder/base.cow
+sudo cp -R /var/cache/pbuilder/base-trusty.cow/ /var/cache/pbuilder/base.cow/
+```
+
 ## Importing existing debian (optional)
 
 1. Download the three files from launchpad.net with the extensions: orig.tar.xz, debian.tar.xz, and .dsc
