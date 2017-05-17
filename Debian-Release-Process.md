@@ -42,10 +42,9 @@ exit
 
 `DIST=trusty git-pbuilder update --override-config`
 
-6. Copy base chroot into new directory
+6. Build Package
 ```
-sudo mkdir /var/cache/pbuilder/base.cow
-sudo cp -R /var/cache/pbuilder/base-trusty.cow/ /var/cache/pbuilder/base.cow/
+git-buildpackage --git-pbuilder --git-dist=trusty
 ```
 
 ## Importing existing debian (optional)
