@@ -27,28 +27,28 @@
 2. Add the following to the above file then save and close.
    ```
    COMPONENTS="main universe multiverse restricted"
-   OTHERMIRROR="deb http://ppa.launchpad.net/levi-armstrong/qt-libraries-trusty/ubuntu trusty main|deb http://ppa.launchpad.net/levi-armstrong/ppa/ubuntu trusty main"
+   OTHERMIRROR="deb http://ppa.launchpad.net/levi-armstrong/qt-libraries-<DIST>/ubuntu <DIST> main|deb http://ppa.launchpad.net/levi-armstrong/ppa/ubuntu <DIST> main"
     ```
 
 3. Create the base chroot.
    ```
-   DIST=trusty ARCH=amd64 git-pbuilder create --override-config
+   DIST=<DIST> ARCH=<ARCH> git-pbuilder create --override-config
    ```
 
 4. Add ppa key
    ```
-   DIST=trusty ARCH=amd64 git-pbuilder login --save-after-login
+   DIST=<DIST> ARCH=<ARCH> git-pbuilder login --save-after-login
    apt-key adv --keyserver pgp.mit.edu --recv-keys 8A981288
    exit
    ```
 5. Update pbuilder environment
    ```
-   DIST=trusty ARCH=amd64 git-pbuilder update --override-config
+   DIST=<DIST> ARCH=<ARCH> git-pbuilder update --override-config
    ```
 
 6. Build Package
    ```
-   git-buildpackage --git-pbuilder --git-dist=trusty --git-arch=amd64
+   git-buildpackage --git-pbuilder --git-dist=<DIST> --git-arch=<ARCH>
    ```
 
 ## Importing existing debian (optional)
