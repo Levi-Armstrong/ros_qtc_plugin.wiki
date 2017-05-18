@@ -38,7 +38,7 @@
 4. Add ppa key
    ```
    DIST=trusty ARCH=amd64 git-pbuilder login --save-after-login
-   apt-key adv --keyserver pgp.mit.edu --recv-keys 6162215A
+   apt-key adv --keyserver pgp.mit.edu --recv-keys 8A981288
    exit
    ```
 5. Update pbuilder environment
