@@ -27,7 +27,7 @@
 2. Add the following to the above file then save and close.
    ```
    COMPONENTS="main universe multiverse restricted"
-   OTHERMIRROR="deb http://ppa.launchpad.net/levi-armstrong/qt-libraries-<DIST>/ubuntu <DIST> main|deb http://ppa.launchpad.net/levi-armstrong/ppa/ubuntu <DIST> main"
+   OTHERMIRROR="deb http://us.archive.ubuntu.com/ubuntu/ <DIST>-updates main universe multiverse restricted|deb http://security.ubuntu.com/ubuntu <DIST>-security main universe multiverse restricted|deb http://ppa.launchpad.net/levi-armstrong/qt-libraries-<DIST>/ubuntu <DIST> main|deb http://ppa.launchpad.net/levi-armstrong/ppa/ubuntu <DIST> main"
     ```
 
 3. Create the base chroot.
