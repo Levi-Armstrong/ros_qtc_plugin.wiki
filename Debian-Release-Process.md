@@ -10,8 +10,8 @@
    sub   2066R/D8FC66D2 2017-01-15
    ```
 
-2. Publish key: `gpg --send-keys --keyserver keyserver.ubuntu.com D8FC66D2`
-3. Add the key to your launchpad.net account.
+1. Publish key: `gpg --send-keys --keyserver keyserver.ubuntu.com D8FC66D2`
+1. Add the key to your launchpad.net account.
 
 
 ## Install git-buildpackag (Skip if already done)
@@ -24,46 +24,47 @@
    gedit ~/.pbuilderrc
    ```
 
-2. Add the following to the above file then save and close.
+1. Add the following to the above file then save and close.
    ```
    export DEB_BUILD_OPTIONS="parallel=$(nproc)"
    COMPONENTS="main universe multiverse restricted"
    OTHERMIRROR="deb http://us.archive.ubuntu.com/ubuntu/ <DIST>-updates main universe multiverse restricted|deb http://security.ubuntu.com/ubuntu <DIST>-security main universe multiverse restricted|deb http://ppa.launchpad.net/levi-armstrong/qt-libraries-<DIST>/ubuntu <DIST> main|deb http://ppa.launchpad.net/levi-armstrong/ppa/ubuntu <DIST> main"
     ```
 
-3. Create the base chroot.
+1. Create the base chroot.
    ```
    DIST=<DIST> ARCH=<ARCH> git-pbuilder create --override-config
    ```
 
-4. Add ppa key
+1. Add ppa key
    ```
    DIST=<DIST> ARCH=<ARCH> git-pbuilder login --save-after-login
    apt-key adv --keyserver pgp.mit.edu --recv-keys 8A981288
    exit
    ```
-5. Update pbuilder environment
+1. Update pbuilder environment
    ```
    DIST=<DIST> ARCH=<ARCH> git-pbuilder update --override-config
    ```
 
-6. Build Package
+1. Build Package
    ```
-   git-buildpackage --git-pbuilder --git-dist=<DIST> --git-arch=<ARCH>
+   gbp buildpackage --git-pbuilder --git-dist=<DIST> --git-arch=<ARCH>
    ```
 
 ## Importing existing debian (optional)
 
 1. Download the three files from launchpad.net with the extensions: orig.tar.xz, debian.tar.xz, and .dsc
-2. Execute the command below.
+1. Execute the command below.
 
    `gbp import-dsc --pristine-tar <Change Name>.dsc`
 
-3. Then make necessary changes and commit them, then proceed to the next step.
+1. Then make sure to move the files: orig.tar.xz, debian.tar.xz, and .dsc to the build-area folder.
+1. Then make necessary changes and commit them, then proceed to the next step.
 
 ## Update change log
 
-`git-dch --since=committish`
+`gbp dch --since=committish`
 
 Note: Commit used is from the last tag. Also,clean up the change log after generation.
 
@@ -75,11 +76,11 @@ git commit -m "Update change log"
 
 ## Perform a build test
 
-`git-buildpackage`
+`gbp buildpackage`
 
 ## Create a source package to upload to launchpad.net
 
-`git-buildpackage -S`
+`gbp buildpackage -S`
 
 ## Push source package to launchpad.net
 
