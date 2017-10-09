@@ -49,7 +49,7 @@
 
 1. Build Package
    ```
-   gbp buildpackage --git-pbuilder --git-dist=<DIST> --git-arch=<ARCH>
+   gbp buildpackage --git-pbuilder --git-dist=<DIST> --git-arch=<ARCH> --git-pbuilder-options="-j4"
    ```
 
 ## Importing existing debian (optional)
