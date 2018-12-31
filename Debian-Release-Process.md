@@ -14,7 +14,7 @@
 1. Add the key to your launchpad.net account.
 
 
-## Install git-buildpackag (Skip if already done)
+## Install git-buildpackage (Skip if already done)
 
 `sudo apt-get install git-buildpackage`
 
