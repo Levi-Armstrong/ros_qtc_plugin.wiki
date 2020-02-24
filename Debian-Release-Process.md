@@ -53,14 +53,26 @@
    ```
 
 ## Importing existing debian (optional)
-
-1. Download the three files from launchpad.net with the extensions: orig.tar.xz, debian.tar.xz, and .dsc
+This method should be used if you leveraging an already released package and you want to make minor changes.
+1. If a repository exists, clone it and navigate into the repository directory.
+1. Download the three files from launchpad.net with the extensions: orig.tar.xz, debian.tar.xz, and .dsc into the repository directory.
 1. Execute the command below.
 
    `gbp import-dsc --pristine-tar <Change Name>.dsc`
 
 1. Then make sure to move the files: orig.tar.xz, debian.tar.xz, and .dsc to the build-area folder.
+1. If a gbp.config file does not exist in the debian folder, then create one as shown below. If one exist you may need to edit the branch information.
+   ```
+   [DEFAULT]
+   debian-branch = debian/v7.1.1
+   upstream-branch = master
+   pristine-tar = True
+   ```
+
 1. Then make necessary changes and commit them, then proceed to the next step.
+1. Perform a build test `gbp buildpackage`
+1. Create a source package to upload to launchpad.net `gbp buildpackage -S`
+1. Push source package to launchpad.net `dput ppa:levi-armstrong/ppa <source.changes>`
 
 ## Update change log
 
