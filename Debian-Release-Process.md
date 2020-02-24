@@ -61,12 +61,20 @@ This method should be used if you leveraging an already released package and you
    `gbp import-dsc --pristine-tar <Change Name>.dsc`
 
 1. Then make sure to move the files: orig.tar.xz, debian.tar.xz, and .dsc to the build-area folder.
-1. If a gbp.config file does not exist in the debian folder, then create one as shown below. If one exist you may need to edit the branch information.
+1. If a gbp.config file does not exist in the debian folder, then create one as shown below. If one exist you may need to edit the branch information and version template.
    ```
    [DEFAULT]
    debian-branch = debian/v7.1.1
    upstream-branch = master
-   pristine-tar = True
+   pristine-tar = false
+
+   [buildpackage]
+   pristine-tar = false
+   upstream-tag = v%(version)s
+   debian-branch = debian/v7.1.1
+   upstream-branch = master
+   export-dir  = ../build-area/
+
    ```
 
 1. Then make necessary changes and commit them, then proceed to the next step.
