@@ -98,6 +98,15 @@ git commit -m "Update change log"
 
 `gbp buildpackage`
 
+### Quick Rebuild
+
+Sometimes it may fail at different stages(configure, build, install, etc) and to prevent from going through preceeding statge, you can just make changes for the failed stage and rerun that stage by following the process below.
+
+1. First navigate to the `build-area/<package-name>`.
+1. Makes edits to the files in the debian directory located in this directory.
+1. Run a given state with `fakeroot debian/rules <stage>` replace `<stage>` with configure, build, install, etc.
+1. After the issues has been solved port the changes to the debian directory to your repositories debian directory.
+
 ## Create a source package to upload to launchpad.net
 
 `gbp buildpackage -S`
@@ -105,3 +114,4 @@ git commit -m "Update change log"
 ## Push source package to launchpad.net
 
 `dput ppa:levi-armstrong/ppa <source.changes>`
+
