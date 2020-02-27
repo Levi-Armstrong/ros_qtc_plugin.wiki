@@ -18,6 +18,16 @@
 
 `sudo apt-get install git-buildpackage`
 
+## Create debian folder
+
+There is a tool called [bool-generate](https://gist.github.com/awesomebytes/196eab972a94dd8fcdd69adfe3bd1152) which works for both ros and non-ros package to generate the debian folder. It does require a package.xml for both ros and non-ros packages to work.
+
+ROS Package: `bloom-generate rosdebian --os-name ubuntu --os-version trusty --ros-distro indigo`
+
+Non-ROS Packages: `bloom-generate debian --os-name ubuntu --os-version trusty`
+
+Note: You will need to go through and clean up the control, changelog and rules file but it should be minimal.
+
 ## Build with clean environment using pbuilder
 1. Create pbuilder file.
    ```
